@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Taman Kata: Perkenalan — Game Bahasa Arab A1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+  <!-- Latar Taman Pastel & Awan Bergerak -->
+  <div class="garden-sky" aria-hidden="true">
+    <svg class="cloud cloud-1" viewBox="0 0 200 90" fill="none">
+      <path d="M40 72h120a24 24 0 0 0 4-47 34 34 0 0 0-64-10 28 28 0 0 0-48 16A22 22 0 0 0 40 72z" fill="var(--cloud-fill)"/>
+    </svg>
+    <svg class="cloud cloud-2" viewBox="0 0 200 90" fill="none">
+      <path d="M35 72h130a22 22 0 0 0 4-43 32 32 0 0 0-60-11 26 26 0 0 0-48 14A22 22 0 0 0 35 72z" fill="var(--cloud-fill)"/>
+    </svg>
+    <svg class="cloud cloud-3" viewBox="0 0 200 90" fill="none">
+      <path d="M45 70h110a20 20 0 0 0 4-40 30 30 0 0 0-58-10 24 24 0 0 0-42 15A20 20 0 0 0 45 70z" fill="var(--cloud-fill)"/>
+    </svg>
+    <svg class="garden-deco deco-1" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="18" r="10" fill="var(--pastel-pink)"/>
+      <circle cx="46" cy="28" r="10" fill="var(--pastel-pink)"/>
+      <circle cx="40" cy="44" r="10" fill="var(--pastel-pink)"/>
+      <circle cx="24" cy="44" r="10" fill="var(--pastel-pink)"/>
+      <circle cx="18" cy="28" r="10" fill="var(--pastel-pink)"/>
+      <circle cx="32" cy="32" r="8" fill="var(--pastel-peach)"/>
+    </svg>
+    <svg class="garden-deco deco-2" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="18" r="10" fill="var(--pastel-lilac)"/>
+      <circle cx="46" cy="28" r="10" fill="var(--pastel-lilac)"/>
+      <circle cx="40" cy="44" r="10" fill="var(--pastel-lilac)"/>
+      <circle cx="24" cy="44" r="10" fill="var(--pastel-lilac)"/>
+      <circle cx="18" cy="28" r="10" fill="var(--pastel-lilac)"/>
+      <circle cx="32" cy="32" r="8" fill="var(--pastel-mint)"/>
+    </svg>
+    <svg class="garden-deco deco-3" viewBox="0 0 40 40" fill="none">
+      <path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5L20 2z" fill="var(--pastel-peach)"/>
+    </svg>
+    <svg class="garden-deco deco-4" viewBox="0 0 40 40" fill="none">
+      <path d="M20 2l4.5 11.5L36 18l-11.5 4.5L20 34l-4.5-11.5L4 18l11.5-4.5L20 2z" fill="var(--pastel-mint)"/>
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <!-- Bilah Navigasi Atas -->
+    <header class="topbar">
+      <button type="button" class="brand-mini" onclick="showScreen('home')" aria-label="Kembali ke beranda Taman Kata">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22v-9"/>
+            <path d="M12 13c-3.5 0-6-2.5-6-6 2.5 0 4.5 1 6 3 1.5-2 3.5-3 6-3 0 3.5-2.5 6-6 6Z"/>
+            <path d="M12 3c1.5 1.5 2.5 3.2 2.5 4.8a2.5 2.5 0 0 1-5 0C9.5 6.2 10.5 4.5 12 3Z"/>
+          </svg>
+        </span>
+        <span>Taman Kata</span>
+      </button>
+
+      <nav class="topbar-actions" aria-label="Navigasi utama">
+        <div class="hud-stats-cluster" aria-label="Ringkasan pencapaian">
+          <span id="hud-total-score" class="stat-pill stat-pill-pink">Skor: 0</span>
+          <span id="hud-total-stars" class="stat-pill stat-pill-peach" aria-label="Total bintang">0 / 21</span>
+        </div>
+        <button type="button" id="btn-nav-study" class="btn btn-mint btn-nav" onclick="showScreen('study')">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>Belajar</span>
+        </button>
+        <button type="button" id="btn-nav-map" class="btn btn-peach btn-nav" onclick="showScreen('map')">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/>
+            <line x1="9" y1="3" x2="9" y2="18"/>
+            <line x1="15" y1="6" x2="15" y2="21"/>
+          </svg>
+          <span>Peta</span>
+        </button>
+        <button type="button" id="btn-mute-global" class="btn btn-soft btn-icon-only" onclick="toggleMute()" aria-pressed="false" aria-label="Bisukan suara" title="Matikan / nyalakan suara">
+          <svg id="mute-icon-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- LAYAR 1: BERANDA -->
+      <section id="screen-home" class="screen active" aria-labelledby="home-heading">
+        <div class="home-hero">
+          <div class="home-copy">
+            <h1 id="home-heading" class="home-title">Taman Kata: <em>Perkenalan</em></h1>
+            <p class="home-tagline">
+              <span class="ar ar-md" lang="ar" dir="rtl">التَّعَارُف</span>
+              <span class="tagline-dot" aria-hidden="true">•</span>
+              <span>Bahasa Arab Pemula (CEFR A1)</span>
+            </p>
+            <p class="home-sub">
+              Kenalan bersama Ahmad dari Mesir dan Sarah dari Mekkah, kuasai perbedaan kata laki-laki dan perempuan, lalu taklukkan 7 tantangan seru bersama Mimi si Kucing Taman.
+            </p>
+            <div class="home-cta-row">
+              <button type="button" class="btn btn-primary btn-lg" onclick="showScreen('map')">
+                <span>Mulai Bermain</span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" onclick="showScreen('study')">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+                <span>Belajar Dulu</span>
+              </button>
+            </div>
+            <p class="home-hint">
+              <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pilih jawaban &nbsp;•&nbsp; <kbd>Enter</kbd> lanjut soal &nbsp;•&nbsp; progres tersimpan otomatis
+            </p>
+          </div>
+
+          <div class="mascot-card">
+            <button type="button" class="mascot-tap-btn" onclick="petMimi()" aria-label="Sapa Mimi si Kucing Taman">
+              <svg id="home-cat-svg" class="cat-hero-svg" viewBox="0 0 120 120" aria-hidden="true">
+                <polygon points="24,48 32,16 54,36" fill="var(--cat-fur)" stroke="var(--cat-stroke)" stroke-width="4" stroke-linejoin="round"/>
+                <polygon points="96,48 88,16 66,36" fill="var(--cat-fur)" stroke="var(--cat-stroke)" stroke-width="4" stroke-linejoin="round"/>
+                <polygon points="30,42 35,24 48,36" fill="var(--cat-ear-inner)"/>
+                <polygon points="90,42 85,24 72,36" fill="var(--cat-ear-inner)"/>
+                <ellipse cx="60" cy="68" rx="40" ry="34" fill="var(--cat-fur)" stroke="var(--cat-stroke)" stroke-width="4"/>
+                <circle cx="44" cy="62" r="5" fill="var(--cat-stroke)"/>
+                <circle cx="76" cy="62" r="5" fill="var(--cat-stroke)"/>
+                <circle cx="46" cy="60" r="1.6" fill="#ffffff"/>
+                <circle cx="78" cy="60" r="1.6" fill="#ffffff"/>
+                <ellipse cx="34" cy="72" rx="7" ry="4" fill="var(--cat-cheek)"/>
+                <ellipse cx="86" cy="72" rx="7" ry="4" fill="var(--cat-cheek)"/>
+                <polygon points="56,70 64,70 60,75" fill="var(--cat-ear-inner)"/>
+                <path d="M51 79 Q60 87 69 79" fill="none" stroke="var(--cat-stroke)" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="88" cy="36" r="8" fill="var(--pastel-mint)" stroke="var(--cat-stroke)" stroke-width="2"/>
+                <circle cx="88" cy="36" r="3" fill="var(--pastel-peach)"/>
+              </svg>
+            </button>
+            <p id="home-cat-say" class="mascot-caption">Ahlan! Aku Mimi. Ketuk aku untuk sapaan Arab!</p>
+            <div class="mascot-progress-summary">
+              <span id="home-progress-text">0 dari 7 level selesai</span>
+              <div class="mini-progress-track" aria-hidden="true">
+                <div id="home-progress-fill" class="mini-progress-fill" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-features" aria-label="Fitur utama permainan">
+          <div class="feature-item">
+            <span class="feature-icon icon-pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="9" r="6"/>
+                <path d="M12 15v7"/>
+                <path d="M9 19c1.2 1 4.8 1 6 0"/>
+              </svg>
+            </span>
+            <div>
+              <strong>7 Jenis Tantangan</strong>
+              <p>Balon kata, kartu memori, susun kalimat, chat interaktif, urutkan dialog, kaidah kilat, dan tantangan akhir.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon icon-lilac" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Cerita &amp; Kaidah Nyata</strong>
+              <p>Pahami perbedaan kata ganti dan profesi untuk laki-laki (Muzakkar) dan perempuan (Muannats).</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon icon-peach" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </span>
+            <div>
+              <strong>21 Bintang &amp; Sertifikat</strong>
+              <p>Raih hingga 3 bintang di tiap level dan simpan atau cetak sertifikat kelulusanmu di akhir.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR 2: BELAJAR DULU -->
+      <section id="screen-study" class="screen" aria-labelledby="study-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="study-heading" class="section-title">Belajar Dulu</h2>
+            <p class="section-sub">Pelajari kosakata, percakapan, cerita Ahmad, dan tabel kaidah sebelum mulai bermain.</p>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="showScreen('map')">
+            <span>Ke Peta Level</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Kategori materi belajar">
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-mufradat" aria-controls="tab-panel-mufradat" aria-selected="true" onclick="switchStudyTab('mufradat')">Mufradat</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-hiwar" aria-controls="tab-panel-hiwar" aria-selected="false" onclick="switchStudyTab('hiwar')">Hiwar</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-cerita" aria-controls="tab-panel-cerita" aria-selected="false" onclick="switchStudyTab('cerita')">Cerita Ahmad</button>
+          <button type="button" role="tab" class="tab-btn" id="tab-btn-kaidah" aria-controls="tab-panel-kaidah" aria-selected="false" onclick="switchStudyTab('kaidah')">Kaidah</button>
+        </div>
+
+        <div id="tab-panel-mufradat" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-mufradat">
+          <div id="study-vocab-filter" class="filter-bar" role="group" aria-label="Filter kategori kosakata"></div>
+          <div id="study-vocab-grid" class="vocab-grid"></div>
+        </div>
+
+        <div id="tab-panel-hiwar" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-hiwar">
+          <div class="flat-section-intro">
+            <h3>Percakapan: Ahmad (Mesir) &amp; Sarah (Mekkah)</h3>
+            <p>Perhatikan akhiran fathah untuk laki-laki dan kasrah / ta' marbutah untuk perempuan.</p>
+          </div>
+          <div id="study-hiwar-list" class="hiwar-list"></div>
+        </div>
+
+        <div id="tab-panel-cerita" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-cerita">
+          <div class="flat-section-intro">
+            <h3>Cerita Ahmad</h3>
+            <p>Baca paragraf lengkapnya lalu periksa arti per kalimat di bawahnya.</p>
+          </div>
+          <div id="study-cerita-full" class="story-ar-full ar ar-md" lang="ar" dir="rtl"></div>
+          <div id="study-cerita-lines" class="story-sentences"></div>
+        </div>
+
+        <div id="tab-panel-kaidah" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-kaidah">
+          <div class="kaidah-tip-box">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
+              <path d="M9 18h6"/>
+              <path d="M10 22h4"/>
+              <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>
+            </svg>
+            <p>Aturan Inti: Pertanyaan dan kata ganti berbeda untuk <strong>Laki-laki (Muzakkar)</strong> dan <strong>Perempuan (Muannats)</strong>! Bentuk perempuan sering ditandai harakat kasrah (ـِ) pada kata ganti dan huruf ta' marbutah (ـة) pada kata benda/sifat.</p>
+          </div>
+          <div class="kaidah-table-wrap">
+            <table class="kaidah-table">
+              <thead>
+                <tr>
+                  <th>Topik</th>
+                  <th>Laki-laki (Muzakkar)</th>
+                  <th>Perempuan (Muannats)</th>
+                  <th>Penjelasan Singkat</th>
+                </tr>
+              </thead>
+              <tbody id="study-kaidah-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR 3: PETA LEVEL -->
+      <section id="screen-map" class="screen" aria-labelledby="map-heading">
+        <div class="section-header">
+          <div>
+            <h2 id="map-heading" class="section-title">Peta Taman Kata</h2>
+            <p class="section-sub">Selesaikan tiap level untuk membuka jalan berbunga menuju Tantangan Akhir.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-soft" onclick="showScreen('study')">Buka Materi</button>
+            <button type="button" id="btn-reset-progress" class="btn btn-soft" onclick="handleResetProgress(this)">Reset Kemajuan</button>
+          </div>
+        </div>
+
+        <div class="map-progress-banner">
+          <div class="map-progress-top">
+            <strong id="map-progress-label">Progres: 0 / 7 level selesai</strong>
+            <span id="map-stars-label" class="map-stars-label">0 / 21 bintang</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="map-progress-fill" class="progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div id="map-path-container" class="garden-path"></div>
+      </section>
+
+      <!-- LAYAR 4: ARENA PERMAINAN -->
+      <section id="screen-game" class="screen" aria-labelledby="game-level-title">
+        <div class="game-hud">
+          <div class="hud-group">
+            <button type="button" class="btn btn-soft btn-back" onclick="exitLevelToMap()" aria-label="Kembali ke Peta Level">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="12 19 5 12 12 5"/>
+              </svg>
+              <span>Peta</span>
+            </button>
+            <strong id="game-level-title" class="game-level-title">Level 1</strong>
+          </div>
+          <div class="hud-group">
+            <span id="game-progress-pill" class="stat-pill">Soal 1 / 12</span>
+            <span id="game-streak-pill" class="stat-pill stat-pill-lilac hidden" aria-live="polite">Beruntun x0</span>
+            <span id="game-hearts-pill" class="stat-pill stat-pill-pink hearts-display" aria-label="Nyawa"></span>
+            <span id="game-score-pill" class="stat-pill stat-pill-mint">Skor: 0</span>
+          </div>
+        </div>
+
+        <div class="game-progress-track" aria-hidden="true">
+          <div id="game-q-progress-fill" class="game-progress-fill" style="width:0%"></div>
+        </div>
+
+        <div class="cat-reaction-bar">
+          <svg id="game-cat-svg" class="cat-mini-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <polygon points="24,48 32,16 54,36" fill="var(--cat-fur)" stroke="var(--cat-stroke)" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="96,48 88,16 66,36" fill="var(--cat-fur)" stroke="var(--cat-stroke)" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="30,42 35,24 48,36" fill="var(--cat-ear-inner)"/>
+            <polygon points="90,42 85,24 72,36" fill="var(--cat-ear-inner)"/>
+            <ellipse cx="60" cy="68" rx="40" ry="34" fill="var(--cat-fur)" stroke="var(--cat-stroke)" stroke-width="4"/>
+            <circle id="cat-eye-l" cx="44" cy="62" r="5" fill="var(--cat-stroke)"/>
+            <circle id="cat-eye-r" cx="76" cy="62" r="5" fill="var(--cat-stroke)"/>
+            <ellipse cx="34" cy="72" rx="7" ry="4" fill="var(--cat-cheek)"/>
+            <ellipse cx="86" cy="72" rx="7" ry="4" fill="var(--cat-cheek)"/>
+            <polygon points="56,70 64,70 60,75" fill="var(--cat-ear-inner)"/>
+            <path id="cat-mouth" d="M51 79 Q60 87 69 79" fill="none" stroke="var(--cat-stroke)" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          <div class="cat-reaction-copy">
+            <div class="cat-name">Mimi si Kucing Taman</div>
+            <div id="cat-reaction-text" class="cat-say" aria-live="polite">Semangat! Pilih jawaban yang paling tepat ya!</div>
+          </div>
+        </div>
+
+        <div id="game-stage" class="game-stage"></div>
+
+        <div id="feedback-box" class="feedback-box" role="status" aria-live="polite">
+          <div id="feedback-title" class="feedback-title"></div>
+          <div id="feedback-answer" class="feedback-answer"></div>
+          <div id="feedback-explain" class="feedback-explain"></div>
+          <div class="feedback-actions">
+            <span class="key-hint-inline">Tekan <kbd>Enter</kbd></span>
+            <button type="button" id="btn-feedback-next" class="btn btn-primary" onclick="advanceAfterFeedback()">
+              <span>Lanjut</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYAR 5: HASIL LEVEL & SERTIFIKAT -->
+      <section id="screen-result" class="screen" aria-labelledby="result-heading">
+        <div id="result-main-card" class="result-card">
+          <div id="result-stars" class="result-stars" aria-label="Perolehan bintang"></div>
+          <h2 id="result-heading" class="section-title">Mission Complete!</h2>
+          <p id="result-summary" class="result-summary"></p>
+
+          <div class="result-metrics" aria-label="Statistik ronde">
+            <div class="metric-item">
+              <span class="metric-label">Skor Level</span>
+              <strong id="result-stat-score" class="metric-value">0</strong>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span id="result-stat-mid-label" class="metric-label">Akurasi</span>
+              <strong id="result-stat-acc" class="metric-value">100%</strong>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-label">Beruntun Terbaik</span>
+              <strong id="result-stat-streak" class="metric-value">0</strong>
+            </div>
+          </div>
+
+          <div id="certificate-box" class="certificate-box">
+            <div class="cert-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="24" cy="18" r="11" fill="var(--gold-fill)"/>
+                <path d="M18 28l-3 16 9-5 9 5-3-16"/>
+                <polygon points="24 12 26 16 30.5 16.5 27.2 19.5 28 24 24 21.8 20 24 20.8 19.5 17.5 16.5 22 16 24 12" fill="var(--surface-container-low)"/>
+              </svg>
+            </div>
+            <h3 class="cert-heading">Kamu Lulus Perkenalan!</h3>
+            <p class="cert-body">Selamat! Kamu telah menaklukkan seluruh 7 level Taman Kata Bahasa Arab (<span class="ar ar-sm" lang="ar" dir="rtl">التَّعَارُف</span>).</p>
+            <div class="cert-stats">
+              <span id="cert-score" class="stat-pill stat-pill-pink">Total Skor: 0</span>
+              <span id="cert-stars" class="stat-pill stat-pill-peach">Total Bintang: 0 / 21</span>
+            </div>
+            <div class="cert-actions no-print">
+              <button type="button" class="btn btn-mint" onclick="downloadCertificate()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Simpan Sertifikat (.txt)</span>
+              </button>
+              <button type="button" class="btn btn-soft" onclick="window.print()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"/>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                  <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                <span>Cetak / PDF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="result-cta-row no-print">
+            <button type="button" id="btn-result-next" class="btn btn-primary btn-lg" onclick="playNextLevel()">Lanjut Level Berikutnya</button>
+            <button type="button" class="btn btn-secondary" onclick="replayCurrentLevel()">Ulangi Level</button>
+            <button type="button" class="btn btn-soft" onclick="showScreen('map')">Kembali ke Peta</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer no-print">
+      <span>Taman Kata: Perkenalan (CEFR A1) • Progres tersimpan di peramban ini</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script src="script.js"></script>
+</body>
+</html>
